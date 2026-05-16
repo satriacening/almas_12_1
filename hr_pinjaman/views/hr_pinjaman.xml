@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record model="ir.ui.view" id="hr_pinjaman_tree">
+            <field name="name">hr.pinjaman.tree</field>
+            <field name="model">hr.pinjaman</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="pegawai_id"/>
+                    <field name="jumlah"/>
+                    <field name="tenor"/>
+                    <field name="cicilan" 
+                    readonly="1"
+                    />
+                    <field name="mulai"/>
+                    <field name="selesai"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Form View -->
+        <record model="ir.ui.view" id="hr_pinjaman_form">
+            <field name="name">hr.pinjaman.form</field>
+            <field name="model">hr.pinjaman</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="pegawai_id"/>
+                                <field name="jumlah"/>
+                                <field name="tenor"/>
+                                
+                            </group>
+                            <group>
+                                <field name="cicilan" 
+                                readonly="1"
+                                />
+                                <field name="mulai"/>
+                                <field name="selesai"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="hr_pinjaman_action">
+            <field name="name">Employee Cash Advance</field>
+            <field name="res_model">hr.pinjaman</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

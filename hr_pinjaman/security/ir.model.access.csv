@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+useremployeepinjaman,saptadi,hr_pinjaman.model_hr_employee,hr_pinjaman.group_hr_pinjaman_user,1,0,0,0
+userpinjamanpinjaman,saptadi,hr_pinjaman.model_hr_pinjaman,hr_pinjaman.group_hr_pinjaman_user,1,0,0,0
+manageremployeepinjaman,iwan,hr_pinjaman.model_hr_employee,hr_pinjaman.group_hr_pinjaman_manager,1,1,1,1
+managerpinjamanpinjaman,iwan,hr_pinjaman.model_hr_pinjaman,hr_pinjaman.group_hr_pinjaman_manager,1,1,1,1
+adminpinjamanpinjaman,admin,hr_pinjaman.model_hr_pinjaman,hr_pinjaman.group_hr_pinjaman_manager,1,1,1,1
+adminpinjamanpinjaman,admin,hr_pinjaman.model_hr_employee,hr_pinjaman.group_hr_pinjaman_manager,1,1,1,1

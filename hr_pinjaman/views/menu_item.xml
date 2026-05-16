@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="pinjaman_menu" name="Cash Advance" sequence="10"/>
+        <menuitem 
+            id="isi_pinjaman_menu"
+            name="Detail"
+            parent="pinjaman_menu"
+            action="hr_pinjaman_action"
+            sequence="50"
+        />
+    </data>
+</odoo>
