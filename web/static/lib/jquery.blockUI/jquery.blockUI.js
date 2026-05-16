@@ -29,9 +29,12 @@
 		var setExpr = $.isFunction( document.createElement('div').style.setExpression );
 
 		// global $ methods for blocking/unblocking the entire page
-		$.blockUI   = function(opts) { install(window, opts); };
-		$.unblockUI = function(opts) { remove(window, opts); };
+		//$.blockUI   = function(opts) { install(window, opts); };
+		//$.unblockUI = function(opts) { remove(window, opts); };
 
+		$.blockUI = function(){ return; };
+		$.unblockUI = function(){ return; };
+			
 		// convenience method for quick growl-like notifications  (http://www.google.com/search?q=growl)
 		$.growlUI = function(title, message, timeout, onClose) {
 			var $m = $('<div class="growlUI"></div>');
@@ -73,39 +76,41 @@
 		};
 
 		// plugin method for blocking element content
-		$.fn.block = function(opts) {
-			if ( this[0] === window ) {
-				$.blockUI( opts );
-				return this;
-			}
-			var fullOpts = $.extend({}, $.blockUI.defaults, opts || {});
-			this.each(function() {
-				var $el = $(this);
-				if (fullOpts.ignoreIfBlocked && $el.data('blockUI.isBlocked'))
-					return;
-				$el.unblock({ fadeOut: 0 });
-			});
+		// $.fn.block = function(opts) {
+		$.fn.block = function(){ return this; };
+		// 	if ( this[0] === window ) {
+		// 		$.blockUI( opts );
+		// 		return this;
+		// 	}
+		// 	var fullOpts = $.extend({}, $.blockUI.defaults, opts || {});
+		// 	this.each(function() {
+		// 		var $el = $(this);
+		// 		if (fullOpts.ignoreIfBlocked && $el.data('blockUI.isBlocked'))
+		// 			return;
+		// 		$el.unblock({ fadeOut: 0 });
+		// 	});
 
-			return this.each(function() {
-				if ($.css(this,'position') == 'static') {
-					this.style.position = 'relative';
-					$(this).data('blockUI.static', true);
-				}
-				this.style.zoom = 1; // force 'hasLayout' in ie
-				install(this, opts);
-			});
-		};
+		// 	return this.each(function() {
+		// 		if ($.css(this,'position') == 'static') {
+		// 			this.style.position = 'relative';
+		// 			$(this).data('blockUI.static', true);
+		// 		}
+		// 		this.style.zoom = 1; // force 'hasLayout' in ie
+		// 		install(this, opts);
+		// 	});
+		// };
 
 		// plugin method for unblocking element content
-		$.fn.unblock = function(opts) {
-			if ( this[0] === window ) {
-				$.unblockUI( opts );
-				return this;
-			}
-			return this.each(function() {
-				remove(this, opts);
-			});
-		};
+		$.fn.unblock = function(){ return this; };
+		// $.fn.unblock = function(opts) { 
+		// 	if ( this[0] === window ) {
+		// 		$.unblockUI( opts );
+		// 		return this;
+		// 	}
+		// 	return this.each(function() {
+		// 		remove(this, opts);
+		// 	});
+		// };
 
 		$.blockUI.version = 2.70; // 2nd generation blocking at no extra cost!
 
@@ -247,258 +252,260 @@
 		var pageBlock = null;
 		var pageBlockEls = [];
 
-		function install(el, opts) {
-			var css, themedCSS;
-			var full = (el == window);
-			var msg = (opts && opts.message !== undefined ? opts.message : undefined);
-			opts = $.extend({}, $.blockUI.defaults, opts || {});
+		// function install(el, opts) {
+		function install(){ return; }
+		// 	var css, themedCSS;
+		// 	var full = (el == window);
+		// 	var msg = (opts && opts.message !== undefined ? opts.message : undefined);
+		// 	opts = $.extend({}, $.blockUI.defaults, opts || {});
 
-			if (opts.ignoreIfBlocked && $(el).data('blockUI.isBlocked'))
-				return;
+		// 	if (opts.ignoreIfBlocked && $(el).data('blockUI.isBlocked'))
+		// 		return;
 
-			opts.overlayCSS = $.extend({}, $.blockUI.defaults.overlayCSS, opts.overlayCSS || {});
-			css = $.extend({}, $.blockUI.defaults.css, opts.css || {});
-			if (opts.onOverlayClick)
-				opts.overlayCSS.cursor = 'pointer';
+		// 	opts.overlayCSS = $.extend({}, $.blockUI.defaults.overlayCSS, opts.overlayCSS || {});
+		// 	css = $.extend({}, $.blockUI.defaults.css, opts.css || {});
+		// 	if (opts.onOverlayClick)
+		// 		opts.overlayCSS.cursor = 'pointer';
 
-			themedCSS = $.extend({}, $.blockUI.defaults.themedCSS, opts.themedCSS || {});
-			msg = msg === undefined ? opts.message : msg;
+		// 	themedCSS = $.extend({}, $.blockUI.defaults.themedCSS, opts.themedCSS || {});
+		// 	msg = msg === undefined ? opts.message : msg;
 
-			// remove the current block (if there is one)
-			if (full && pageBlock)
-				remove(window, {fadeOut:0});
+		// 	// remove the current block (if there is one)
+		// 	if (full && pageBlock)
+		// 		remove(window, {fadeOut:0});
 
-			// if an existing element is being used as the blocking content then we capture
-			// its current place in the DOM (and current display style) so we can restore
-			// it when we unblock
-			if (msg && typeof msg != 'string' && (msg.parentNode || msg.jquery)) {
-				var node = msg.jquery ? msg[0] : msg;
-				var data = {};
-				$(el).data('blockUI.history', data);
-				data.el = node;
-				data.parent = node.parentNode;
-				data.display = node.style.display;
-				data.position = node.style.position;
-				if (data.parent)
-					data.parent.removeChild(node);
-			}
+		// 	// if an existing element is being used as the blocking content then we capture
+		// 	// its current place in the DOM (and current display style) so we can restore
+		// 	// it when we unblock
+		// 	if (msg && typeof msg != 'string' && (msg.parentNode || msg.jquery)) {
+		// 		var node = msg.jquery ? msg[0] : msg;
+		// 		var data = {};
+		// 		$(el).data('blockUI.history', data);
+		// 		data.el = node;
+		// 		data.parent = node.parentNode;
+		// 		data.display = node.style.display;
+		// 		data.position = node.style.position;
+		// 		if (data.parent)
+		// 			data.parent.removeChild(node);
+		// 	}
 
-			$(el).data('blockUI.onUnblock', opts.onUnblock);
-			var z = opts.baseZ;
+		// 	$(el).data('blockUI.onUnblock', opts.onUnblock);
+		// 	var z = opts.baseZ;
 
-			// blockUI uses 3 layers for blocking, for simplicity they are all used on every platform;
-			// layer1 is the iframe layer which is used to supress bleed through of underlying content
-			// layer2 is the overlay layer which has opacity and a wait cursor (by default)
-			// layer3 is the message content that is displayed while blocking
-			var lyr1, lyr2, lyr3, s;
-			if (msie || opts.forceIframe)
-				lyr1 = $('<iframe class="blockUI" style="z-index:'+ (z++) +';display:none;border:none;margin:0;padding:0;position:absolute;width:100%;height:100%;top:0;left:0" src="'+opts.iframeSrc+'"></iframe>');
-			else
-				lyr1 = $('<div class="blockUI" style="display:none"></div>');
+		// 	// blockUI uses 3 layers for blocking, for simplicity they are all used on every platform;
+		// 	// layer1 is the iframe layer which is used to supress bleed through of underlying content
+		// 	// layer2 is the overlay layer which has opacity and a wait cursor (by default)
+		// 	// layer3 is the message content that is displayed while blocking
+		// 	var lyr1, lyr2, lyr3, s;
+		// 	if (msie || opts.forceIframe)
+		// 		lyr1 = $('<iframe class="blockUI" style="z-index:'+ (z++) +';display:none;border:none;margin:0;padding:0;position:absolute;width:100%;height:100%;top:0;left:0" src="'+opts.iframeSrc+'"></iframe>');
+		// 	else
+		// 		lyr1 = $('<div class="blockUI" style="display:none"></div>');
 
-			if (opts.theme)
-				lyr2 = $('<div class="blockUI blockOverlay ui-widget-overlay" style="z-index:'+ (z++) +';display:none"></div>');
-			else
-				lyr2 = $('<div class="blockUI blockOverlay" style="z-index:'+ (z++) +';display:none;border:none;margin:0;padding:0;width:100%;height:100%;top:0;left:0"></div>');
+		// 	if (opts.theme)
+		// 		lyr2 = $('<div class="blockUI blockOverlay ui-widget-overlay" style="z-index:'+ (z++) +';display:none"></div>');
+		// 	else
+		// 		lyr2 = $('<div class="blockUI blockOverlay" style="z-index:'+ (z++) +';display:none;border:none;margin:0;padding:0;width:100%;height:100%;top:0;left:0"></div>');
 
-			if (opts.theme && full) {
-				s = '<div class="blockUI ' + opts.blockMsgClass + ' blockPage ui-dialog ui-widget ui-corner-all" style="z-index:'+(z+10)+';display:none;position:fixed">';
-				if ( opts.title ) {
-					s += '<div class="ui-widget-header ui-dialog-titlebar ui-corner-all blockTitle">'+(opts.title || '&nbsp;')+'</div>';
-				}
-				s += '<div class="ui-widget-content ui-dialog-content"></div>';
-				s += '</div>';
-			}
-			else if (opts.theme) {
-				s = '<div class="blockUI ' + opts.blockMsgClass + ' blockElement ui-dialog ui-widget ui-corner-all" style="z-index:'+(z+10)+';display:none;position:absolute">';
-				if ( opts.title ) {
-					s += '<div class="ui-widget-header ui-dialog-titlebar ui-corner-all blockTitle">'+(opts.title || '&nbsp;')+'</div>';
-				}
-				s += '<div class="ui-widget-content ui-dialog-content"></div>';
-				s += '</div>';
-			}
-			else if (full) {
-				s = '<div class="blockUI ' + opts.blockMsgClass + ' blockPage" style="z-index:'+(z+10)+';display:none;position:fixed"></div>';
-			}
-			else {
-				s = '<div class="blockUI ' + opts.blockMsgClass + ' blockElement" style="z-index:'+(z+10)+';display:none;position:absolute"></div>';
-			}
-			lyr3 = $(s);
+		// 	if (opts.theme && full) {
+		// 		s = '<div class="blockUI ' + opts.blockMsgClass + ' blockPage ui-dialog ui-widget ui-corner-all" style="z-index:'+(z+10)+';display:none;position:fixed">';
+		// 		if ( opts.title ) {
+		// 			s += '<div class="ui-widget-header ui-dialog-titlebar ui-corner-all blockTitle">'+(opts.title || '&nbsp;')+'</div>';
+		// 		}
+		// 		s += '<div class="ui-widget-content ui-dialog-content"></div>';
+		// 		s += '</div>';
+		// 	}
+		// 	else if (opts.theme) {
+		// 		s = '<div class="blockUI ' + opts.blockMsgClass + ' blockElement ui-dialog ui-widget ui-corner-all" style="z-index:'+(z+10)+';display:none;position:absolute">';
+		// 		if ( opts.title ) {
+		// 			s += '<div class="ui-widget-header ui-dialog-titlebar ui-corner-all blockTitle">'+(opts.title || '&nbsp;')+'</div>';
+		// 		}
+		// 		s += '<div class="ui-widget-content ui-dialog-content"></div>';
+		// 		s += '</div>';
+		// 	}
+		// 	else if (full) {
+		// 		s = '<div class="blockUI ' + opts.blockMsgClass + ' blockPage" style="z-index:'+(z+10)+';display:none;position:fixed"></div>';
+		// 	}
+		// 	else {
+		// 		s = '<div class="blockUI ' + opts.blockMsgClass + ' blockElement" style="z-index:'+(z+10)+';display:none;position:absolute"></div>';
+		// 	}
+		// 	lyr3 = $(s);
 
-			// if we have a message, style it
-			if (msg) {
-				if (opts.theme) {
-					lyr3.css(themedCSS);
-					lyr3.addClass('ui-widget-content');
-				}
-				else
-					lyr3.css(css);
-			}
+		// 	// if we have a message, style it
+		// 	if (msg) {
+		// 		if (opts.theme) {
+		// 			lyr3.css(themedCSS);
+		// 			lyr3.addClass('ui-widget-content');
+		// 		}
+		// 		else
+		// 			lyr3.css(css);
+		// 	}
 
-			// style the overlay
-			if (!opts.theme /*&& (!opts.applyPlatformOpacityRules)*/)
-				lyr2.css(opts.overlayCSS);
-			lyr2.css('position', full ? 'fixed' : 'absolute');
+		// 	// style the overlay
+		// 	if (!opts.theme /*&& (!opts.applyPlatformOpacityRules)*/)
+		// 		lyr2.css(opts.overlayCSS);
+		// 	lyr2.css('position', full ? 'fixed' : 'absolute');
 
-			// make iframe layer transparent in IE
-			if (msie || opts.forceIframe)
-				lyr1.css('opacity',0.0);
+		// 	// make iframe layer transparent in IE
+		// 	if (msie || opts.forceIframe)
+		// 		lyr1.css('opacity',0.0);
 
-			//$([lyr1[0],lyr2[0],lyr3[0]]).appendTo(full ? 'body' : el);
-			var layers = [lyr1,lyr2,lyr3], $par = full ? $('body') : $(el);
-			$.each(layers, function() {
-				this.appendTo($par);
-			});
+		// 	//$([lyr1[0],lyr2[0],lyr3[0]]).appendTo(full ? 'body' : el);
+		// 	var layers = [lyr1,lyr2,lyr3], $par = full ? $('body') : $(el);
+		// 	$.each(layers, function() {
+		// 		this.appendTo($par);
+		// 	});
 
-			if (opts.theme && opts.draggable && $.fn.draggable) {
-				lyr3.draggable({
-					handle: '.ui-dialog-titlebar',
-					cancel: 'li'
-				});
-			}
+		// 	if (opts.theme && opts.draggable && $.fn.draggable) {
+		// 		lyr3.draggable({
+		// 			handle: '.ui-dialog-titlebar',
+		// 			cancel: 'li'
+		// 		});
+		// 	}
 
-			// ie7 must use absolute positioning in quirks mode and to account for activex issues (when scrolling)
-			var expr = setExpr && (!$.support.boxModel || $('object,embed', full ? null : el).length > 0);
-			if (ie6 || expr) {
-				// give body 100% height
-				if (full && opts.allowBodyStretch && $.support.boxModel)
-					$('html,body').css('height','100%');
+		// 	// ie7 must use absolute positioning in quirks mode and to account for activex issues (when scrolling)
+		// 	var expr = setExpr && (!$.support.boxModel || $('object,embed', full ? null : el).length > 0);
+		// 	if (ie6 || expr) {
+		// 		// give body 100% height
+		// 		if (full && opts.allowBodyStretch && $.support.boxModel)
+		// 			$('html,body').css('height','100%');
 
-				// fix ie6 issue when blocked element has a border width
-				if ((ie6 || !$.support.boxModel) && !full) {
-					var t = sz(el,'borderTopWidth'), l = sz(el,'borderLeftWidth');
-					var fixT = t ? '(0 - '+t+')' : 0;
-					var fixL = l ? '(0 - '+l+')' : 0;
-				}
+		// 		// fix ie6 issue when blocked element has a border width
+		// 		if ((ie6 || !$.support.boxModel) && !full) {
+		// 			var t = sz(el,'borderTopWidth'), l = sz(el,'borderLeftWidth');
+		// 			var fixT = t ? '(0 - '+t+')' : 0;
+		// 			var fixL = l ? '(0 - '+l+')' : 0;
+		// 		}
 
-				// simulate fixed position
-				$.each(layers, function(i,o) {
-					var s = o[0].style;
-					s.position = 'absolute';
-					if (i < 2) {
-						if (full)
-							s.setExpression('height','Math.max(document.body.scrollHeight, document.body.offsetHeight) - (jQuery.support.boxModel?0:'+opts.quirksmodeOffsetHack+') + "px"');
-						else
-							s.setExpression('height','this.parentNode.offsetHeight + "px"');
-						if (full)
-							s.setExpression('width','jQuery.support.boxModel && document.documentElement.clientWidth || document.body.clientWidth + "px"');
-						else
-							s.setExpression('width','this.parentNode.offsetWidth + "px"');
-						if (fixL) s.setExpression('left', fixL);
-						if (fixT) s.setExpression('top', fixT);
-					}
-					else if (opts.centerY) {
-						if (full) s.setExpression('top','(document.documentElement.clientHeight || document.body.clientHeight) / 2 - (this.offsetHeight / 2) + (blah = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + "px"');
-						s.marginTop = 0;
-					}
-					else if (!opts.centerY && full) {
-						var top = (opts.css && opts.css.top) ? parseInt(opts.css.top, 10) : 0;
-						var expression = '((document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + '+top+') + "px"';
-						s.setExpression('top',expression);
-					}
-				});
-			}
+		// 		// simulate fixed position
+		// 		$.each(layers, function(i,o) {
+		// 			var s = o[0].style;
+		// 			s.position = 'absolute';
+		// 			if (i < 2) {
+		// 				if (full)
+		// 					s.setExpression('height','Math.max(document.body.scrollHeight, document.body.offsetHeight) - (jQuery.support.boxModel?0:'+opts.quirksmodeOffsetHack+') + "px"');
+		// 				else
+		// 					s.setExpression('height','this.parentNode.offsetHeight + "px"');
+		// 				if (full)
+		// 					s.setExpression('width','jQuery.support.boxModel && document.documentElement.clientWidth || document.body.clientWidth + "px"');
+		// 				else
+		// 					s.setExpression('width','this.parentNode.offsetWidth + "px"');
+		// 				if (fixL) s.setExpression('left', fixL);
+		// 				if (fixT) s.setExpression('top', fixT);
+		// 			}
+		// 			else if (opts.centerY) {
+		// 				if (full) s.setExpression('top','(document.documentElement.clientHeight || document.body.clientHeight) / 2 - (this.offsetHeight / 2) + (blah = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + "px"');
+		// 				s.marginTop = 0;
+		// 			}
+		// 			else if (!opts.centerY && full) {
+		// 				var top = (opts.css && opts.css.top) ? parseInt(opts.css.top, 10) : 0;
+		// 				var expression = '((document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + '+top+') + "px"';
+		// 				s.setExpression('top',expression);
+		// 			}
+		// 		});
+		// 	}
 
-			// show the message
-			if (msg) {
-				if (opts.theme)
-					lyr3.find('.ui-widget-content').append(msg);
-				else
-					lyr3.append(msg);
-				if (msg.jquery || msg.nodeType)
-					$(msg).show();
-			}
+		// 	// show the message
+		// 	if (msg) {
+		// 		if (opts.theme)
+		// 			lyr3.find('.ui-widget-content').append(msg);
+		// 		else
+		// 			lyr3.append(msg);
+		// 		if (msg.jquery || msg.nodeType)
+		// 			$(msg).show();
+		// 	}
 
-			if ((msie || opts.forceIframe) && opts.showOverlay)
-				lyr1.show(); // opacity is zero
-			if (opts.fadeIn) {
-				var cb = opts.onBlock ? opts.onBlock : noOp;
-				var cb1 = (opts.showOverlay && !msg) ? cb : noOp;
-				var cb2 = msg ? cb : noOp;
-				if (opts.showOverlay)
-					lyr2._fadeIn(opts.fadeIn, cb1);
-				if (msg)
-					lyr3._fadeIn(opts.fadeIn, cb2);
-			}
-			else {
-				if (opts.showOverlay)
-					lyr2.show();
-				if (msg)
-					lyr3.show();
-				if (opts.onBlock)
-					opts.onBlock.bind(lyr3)();
-			}
+		// 	if ((msie || opts.forceIframe) && opts.showOverlay)
+		// 		lyr1.show(); // opacity is zero
+		// 	if (opts.fadeIn) {
+		// 		var cb = opts.onBlock ? opts.onBlock : noOp;
+		// 		var cb1 = (opts.showOverlay && !msg) ? cb : noOp;
+		// 		var cb2 = msg ? cb : noOp;
+		// 		if (opts.showOverlay)
+		// 			lyr2._fadeIn(opts.fadeIn, cb1);
+		// 		if (msg)
+		// 			lyr3._fadeIn(opts.fadeIn, cb2);
+		// 	}
+		// 	else {
+		// 		if (opts.showOverlay)
+		// 			lyr2.show();
+		// 		if (msg)
+		// 			lyr3.show();
+		// 		if (opts.onBlock)
+		// 			opts.onBlock.bind(lyr3)();
+		// 	}
 
-			// bind key and mouse events
-			bind(1, el, opts);
+		// 	// bind key and mouse events
+		// 	bind(1, el, opts);
 
-			if (full) {
-				pageBlock = lyr3[0];
-				pageBlockEls = $(opts.focusableElements,pageBlock);
-				if (opts.focusInput)
-					setTimeout(focus, 20);
-			}
-			else
-				center(lyr3[0], opts.centerX, opts.centerY);
+		// 	if (full) {
+		// 		pageBlock = lyr3[0];
+		// 		pageBlockEls = $(opts.focusableElements,pageBlock);
+		// 		if (opts.focusInput)
+		// 			setTimeout(focus, 20);
+		// 	}
+		// 	else
+		// 		center(lyr3[0], opts.centerX, opts.centerY);
 
-			if (opts.timeout) {
-				// auto-unblock
-				var to = setTimeout(function() {
-					if (full)
-						$.unblockUI(opts);
-					else
-						$(el).unblock(opts);
-				}, opts.timeout);
-				$(el).data('blockUI.timeout', to);
-			}
-		}
+		// 	if (opts.timeout) {
+		// 		// auto-unblock
+		// 		var to = setTimeout(function() {
+		// 			if (full)
+		// 				$.unblockUI(opts);
+		// 			else
+		// 				$(el).unblock(opts);
+		// 		}, opts.timeout);
+		// 		$(el).data('blockUI.timeout', to);
+		// 	}
+		// }
 
 		// remove the block
-		function remove(el, opts) {
-			var count;
-			var full = (el == window);
-			var $el = $(el);
-			var data = $el.data('blockUI.history');
-			var to = $el.data('blockUI.timeout');
-			if (to) {
-				clearTimeout(to);
-				$el.removeData('blockUI.timeout');
-			}
-			opts = $.extend({}, $.blockUI.defaults, opts || {});
-			bind(0, el, opts); // unbind events
+		// function remove(el, opts) {
+		function remove(){ return; }
+		// 	var count;
+		// 	var full = (el == window);
+		// 	var $el = $(el);
+		// 	var data = $el.data('blockUI.history');
+		// 	var to = $el.data('blockUI.timeout');
+		// 	if (to) {
+		// 		clearTimeout(to);
+		// 		$el.removeData('blockUI.timeout');
+		// 	}
+		// 	opts = $.extend({}, $.blockUI.defaults, opts || {});
+		// 	bind(0, el, opts); // unbind events
 
-			if (opts.onUnblock === null) {
-				opts.onUnblock = $el.data('blockUI.onUnblock');
-				$el.removeData('blockUI.onUnblock');
-			}
+		// 	if (opts.onUnblock === null) {
+		// 		opts.onUnblock = $el.data('blockUI.onUnblock');
+		// 		$el.removeData('blockUI.onUnblock');
+		// 	}
 
-			var els;
-			if (full) // crazy selector to handle odd field errors in ie6/7
-				els = $('body').children().filter('.blockUI').add('body > .blockUI');
-			else
-				els = $el.find('>.blockUI');
+		// 	var els;
+		// 	if (full) // crazy selector to handle odd field errors in ie6/7
+		// 		els = $('body').children().filter('.blockUI').add('body > .blockUI');
+		// 	else
+		// 		els = $el.find('>.blockUI');
 
-			// fix cursor issue
-			if ( opts.cursorReset ) {
-				if ( els.length > 1 )
-					els[1].style.cursor = opts.cursorReset;
-				if ( els.length > 2 )
-					els[2].style.cursor = opts.cursorReset;
-			}
+		// 	// fix cursor issue
+		// 	if ( opts.cursorReset ) {
+		// 		if ( els.length > 1 )
+		// 			els[1].style.cursor = opts.cursorReset;
+		// 		if ( els.length > 2 )
+		// 			els[2].style.cursor = opts.cursorReset;
+		// 	}
 
-			if (full)
-				pageBlock = pageBlockEls = null;
+		// 	if (full)
+		// 		pageBlock = pageBlockEls = null;
 
-			if (opts.fadeOut) {
-				count = els.length;
-				els.stop().fadeOut(opts.fadeOut, function() {
-					if ( --count === 0)
-						reset(els,data,opts,el);
-				});
-			}
-			else
-				reset(els, data, opts, el);
-		}
+		// 	if (opts.fadeOut) {
+		// 		count = els.length;
+		// 		els.stop().fadeOut(opts.fadeOut, function() {
+		// 			if ( --count === 0)
+		// 				reset(els,data,opts,el);
+		// 		});
+		// 	}
+		// 	else
+		// 		reset(els, data, opts, el);
+		// }
 
 		// move blocking element back into the DOM where it started
 		function reset(els,data,opts,el) {
